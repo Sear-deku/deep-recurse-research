@@ -1,0 +1,12 @@
+# Research output (generated at runtime)
+research_output/
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
