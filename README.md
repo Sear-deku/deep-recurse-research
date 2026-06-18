@@ -4,14 +4,6 @@ Installable AI skill for deep recursive research. It helps Codex/Cursor-style ag
 
 ## Install
 
-With npm:
-
-```bash
-npx deep-recurse-research install
-```
-
-From GitHub:
-
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Sear-deku/deep-recurse-research/main/install.sh | sh
 ```
@@ -32,14 +24,21 @@ Existing installs are backed up with a timestamp before the new skill is install
 ## Options
 
 ```bash
-npx deep-recurse-research install --agent codex
-npx deep-recurse-research install --agent cursor
-npx deep-recurse-research install --target /path/to/skills
-npx deep-recurse-research install --dry-run
-npx deep-recurse-research install --no-backup
+curl -fsSL https://raw.githubusercontent.com/Sear-deku/deep-recurse-research/main/install.sh | sh -s -- --agent codex
+curl -fsSL https://raw.githubusercontent.com/Sear-deku/deep-recurse-research/main/install.sh | sh -s -- --agent cursor
+curl -fsSL https://raw.githubusercontent.com/Sear-deku/deep-recurse-research/main/install.sh | sh -s -- --target /path/to/skills
+curl -fsSL https://raw.githubusercontent.com/Sear-deku/deep-recurse-research/main/install.sh | sh -s -- --dry-run
+curl -fsSL https://raw.githubusercontent.com/Sear-deku/deep-recurse-research/main/install.sh | sh -s -- --no-backup
 ```
 
 `--target` installs to `<target>/deep-recurse-research`, which is useful for other AI agents that use a skill folder convention.
+
+PowerShell options can be passed after downloading the script:
+
+```powershell
+$script = irm https://raw.githubusercontent.com/Sear-deku/deep-recurse-research/main/install.ps1
+Invoke-Expression "$script -Agent codex"
+```
 
 ## Use
 
