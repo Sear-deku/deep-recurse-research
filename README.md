@@ -1,88 +1,52 @@
-# Deep Recurse Research — Cursor Agent Skill
+# deep-recurse-research
 
-一个让 AI 自动执行深度递归调研的 Cursor Agent Skill。输入一个概念/产品/公司/人物，AI 会从零开始通过多轮网络搜索，层层深入，最终产出**可持久化的层次化知识地图**和**跨概念综合洞察报告**。
+Installable AI skill for deep recursive research. It helps Codex/Cursor-style agents run a structured research loop: search, understand, write atomic notes, discover follow-up concepts, and produce a final insight report.
 
-## 快速开始
+## Install
 
-1. 将本仓库克隆到你的 Cursor 项目根目录下（或任意子目录，Cursor 会自动发现 `.cursor/skills/` 下的 skill）：
+With npm:
 
 ```bash
-git clone https://github.com/your-org/deep-recurse-research-skill.git
+npx deep-recurse-research install
 ```
 
-2. 在 Cursor 中打开项目，直接在聊天中说：
+From GitHub:
 
-```
-帮我深度调研「率土like-SLG」
-```
-
-或使用触发词：`深度调研`、`递归研究`、`认知螺旋`、`帮我彻底搞清楚`、`追溯知识体系`、`研究底层逻辑`。
-
-3. AI 将自动进入三阶段流程：
-   - **冷启动** — 1 次轻量搜索，构建分析方向指南
-   - **搜索理解 → 写作洞察 循环** — 三路并行搜索 + 分析即写作 + 好奇心驱动的子概念探索
-   - **综合输出** — 综合洞察报告 + 知识地图 + 原子笔记卡片
-
-## 工作流程
-
-```
-Phase 0: 冷启动（焦点锚点 + 分析方向构建）
-    │
-    ▼
-Phase 1-4: 搜索理解 → 写作洞察（双阶段循环，3-4 层递归）
-    │   ├ 三路并行 WebSearch（纵向/横向/补充）
-    │   ├ WebFetch 定向提取
-    │   ├ 生成原子笔记（notes/，~300字）
-    │   ├ 生成分析文档（analysis/，~1500字）
-    │   └ 好奇心驱动子概念发现
-    │
-    ▼
-Phase 5: 综合输出
-    ├ 综合洞察报告.md（跨概念涌现性洞察）
-    ├ 知识地图.md（Mermaid 图谱）
-    └ recursion_log.md
+```bash
+curl -fsSL https://raw.githubusercontent.com/Sear-deku/deep-recurse-research/main/install.sh | sh
 ```
 
-## 产出结构
+Windows PowerShell:
 
-每次调研在 `research_output/{topic}_{YYYYMMDD}/` 下生成：
-
-```
-research_output/率土like-SLG_20260605/
-├── notes/                    # 原子笔记（~300字/张，4段：定义+发现+数据+链接）
-├── analysis/                 # 深度分析（~1500字/篇，5段：纵向+横向+交叉+不确定性+反事实）
-├── 综合洞察报告.md            # 跨概念涌现性洞察
-├── 知识地图.md                # Mermaid mindmap
-└── recursion_log.md          # 完整研究过程日志
+```powershell
+irm https://raw.githubusercontent.com/Sear-deku/deep-recurse-research/main/install.ps1 | iex
 ```
 
-## 核心设计原则
+By default, the installer writes to both:
 
-- **好奇心驱动，非清单驱动** — 子概念由"读了这么多之后我最想追问什么"决定
-- **分析即写作** — 分析结果直接结构化进文档，不搞独立分析步骤
-- **反事实反思** — 每个概念末尾自问"如果反过来想呢？"
-- **跳出框架** — "有没有一个角度是我完全没想到的？"
+- `~/.codex/skills/deep-recurse-research`
+- `~/.cursor/skills/deep-recurse-research`
 
-## 可调参数
+Existing installs are backed up with a timestamp before the new skill is installed.
 
-参见 `research-config.json`，可调整：递归深度上限、每层探索概念数、产出格式等。
+## Options
 
-## 版本
+```bash
+npx deep-recurse-research install --agent codex
+npx deep-recurse-research install --agent cursor
+npx deep-recurse-research install --target /path/to/skills
+npx deep-recurse-research install --dry-run
+npx deep-recurse-research install --no-backup
+```
 
-当前版本：**v3**（好奇心驱动的探索引擎，248 行精简架构）
+`--target` installs to `<target>/deep-recurse-research`, which is useful for other AI agents that use a skill folder convention.
 
-v3 基于对 v2.1（581 行）的逐组件拆解分析后重构——删除了 9 个过度工程组件（四层刹车、难度预设、Token 追踪、假设验证独立步骤等），聚焦"搜索理解→写作洞察"双阶段循环。
+## Use
 
-## 参考文献
+After installation, restart or refresh your AI agent if needed. Then ask for work such as:
 
-`references/` 目录包含技能设计的方法论基础：
-- 深度递归研究Skill设计方案-v2.md — 原始设计文档
-- AI深度调研方法框架.md — 方法论根基
-- 递归认知方法论清单.md — 12 种认知方法论
-- EVALUATION_TEMPLATE.md — 8 维度 × 5 分制评估体系
-- Agent-Skill有效输入输出设计框架.md — 设计权衡分析
-- MiroThinker-Agent-Skill设计框架.md — Agent 架构参考
+```text
+深度调研：某个产品/公司/概念的底层逻辑
+```
 
-## License
-
-MIT
+The skill itself is intentionally small and contains only the research workflow. Development notes, evaluations, and sample research outputs are not included in this package.

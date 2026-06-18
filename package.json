@@ -1,0 +1,28 @@
+{
+  "name": "deep-recurse-research",
+  "version": "4.0.0",
+  "description": "Installable deep recursive research skill for Codex and Cursor.",
+  "license": "MIT",
+  "bin": {
+    "deep-recurse-research": "bin/deep-recurse-research.js"
+  },
+  "files": [
+    "skill/",
+    "bin/",
+    "install.sh",
+    "install.ps1",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sear-deku/deep-recurse-research.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Sear-deku/deep-recurse-research/issues"
+  },
+  "homepage": "https://github.com/Sear-deku/deep-recurse-research#readme",
+  "engines": {
+    "node": ">=18"
+  }
+}
